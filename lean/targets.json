@@ -24,6 +24,30 @@
           "value": "该前缀给出十二个永不整除乘积实坐标的素数。所有其他不超过 101 的素数都至少整除数列一项。"
         }
       },
+      "review": {
+        "boundary_cases": "n=0 gives a(0)=1. The prime bound includes 101. The prime 2 is unlisted and a(3)=−32.",
+        "correspondence": {
+          "conclusion": "The type 1 property through 101 is equivalent to membership in {3, 11, 17, 23, 29, 41, 47, 53, 59, 83, 89, 101}.",
+          "correspondence": "Finset.range (n+1) gives the inclusive product limits, the pair constructor gives each factor and .re extracts the specified coordinate. Lean uses a biconditional to capture the exact prefix.",
+          "definitions": "The product has factors 1+k√−3 for 0 ≤ k ≤ n and a(n) is its integer real coordinate. A type 1 prime divides none of these a(n).",
+          "hypotheses": "The quantified prime candidate p is a natural number at most 101. All n ≥ 0 are used when checking integer divisibility.",
+          "reviewer": "site-review-vcn0Uo2CCAuSu4cC3QyeqCr3drrN2jjwqWMBaOnBdDA",
+          "scope": "The source's initial type 1 list for A363411. The other A363411 valuation and prime-type assertions and the A363412 imaginary-coordinate assertions occur in separate source clauses.",
+          "source_statement": "OEIS A363411 revision #18, March 27, 2025, %N, %O and the two %C paragraphs defining type 1 and listing its initial primes. The revision #2 history records Peter Bala's addition on June 1, 2023."
+        },
+        "dependencies": "The OEIS A363411 internal record and revision history, Mathlib's quadratic integer and prime definitions, and the pinned TrureTuring theorem for the complete answer.",
+        "domains": "p, n and k are natural numbers. The real product coordinate and its divisibility relation are over the integers.",
+        "evidence": {
+          "audit_sha256": "df89be1d010b886f910b6df8c3cc86dbeaebac8d6cf852f83fed8d18d167a5ee",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7627594351f09b4ac39be2cad2df2f84e85644680e6d60825928837271abe0a5"
+        },
+        "nonvacuity": "The prime 3 is listed and the real coordinate is 1 modulo 3 for all n. The prime 5 is unlisted with a(2)=−5.",
+        "preparer": "site-publication-5118b049ebbf0b43445562767cf667d4c4b67e2b",
+        "reviewer": "site-review-vcn0Uo2CCAuSu4cC3QyeqCr3drrN2jjwqWMBaOnBdDA",
+        "source_sha256": "d2f0311710da2c65ccf3dedb157102d505ecac39108779faa755bcdbe9397bdb",
+        "target_digest": "d93872e52d769871571aa9aed9f2aaaec29aabaf673c537fc5ae3eed95f725d5"
+      },
       "source": {
         "authors": [
           "Peter Bala"
@@ -34,7 +58,7 @@
         "revision": "5118b049ebbf0b43445562767cf667d4c4b67e2b",
         "sha256": "d2f0311710da2c65ccf3dedb157102d505ecac39108779faa755bcdbe9397bdb"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d93872e52d769871571aa9aed9f2aaaec29aabaf673c537fc5ae3eed95f725d5"
     }
   }
