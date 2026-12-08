@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Finset.range (n+1) includes both k=0 and k=n. The n=0 product is 1.",
+      "clause": "real-product-coordinate",
+      "conclusion": "The resulting integer is a(n), the real coordinate in the complex embedding t = i√3.",
+      "definitions": "Zsqrtd with parameter −3 represents pairs of integers in the basis (1, √−3). The pair ⟨1,k⟩ represents 1+k√−3, and .re takes its product's integer constant coordinate.",
+      "dependencies": "A363411 revision #18 %N and %O. Mathlib Zsqrtd and Finset.range.",
+      "hypotheses": "The definition includes every n ≥ 0 with the OEIS offset.",
+      "nonvacuity": "The first four real coordinates are 1, 1, −5, −32, agreeing with the four initial OEIS terms.",
+      "quantifiers": "For each n in the natural numbers, the factor index k ranges from 0 to n inclusive.",
+      "scope_and_credit": "Bala's A363411 uses the real coordinate. A363412 records the coefficient of √−3 in the same product.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The term index ranges over all natural numbers including 0. The prime bound elsewhere in the target leaves the term-index quantifier unbounded.",
+      "clause": "type-one",
+      "conclusion": "The conjunction is the characteristic property defining type 1 in the source.",
+      "definitions": "Nat.Prime states primality and the coercion of p into ℤ makes divisibility an integer relation on the possibly signed coordinates.",
+      "dependencies": "A363411 revision #18 %C, the paragraph beginning Type 1. Mathlib Nat.Prime and integer divisibility.",
+      "hypotheses": "Primality and nondivisibility both hold for a type 1 prime.",
+      "nonvacuity": "The prime 3 satisfies the property because each product has constant coordinate 1 modulo 3. The prime 2 divides a(3)=−32.",
+      "quantifiers": "Every term index n occurs under the nondivisibility condition for the given prime p.",
+      "scope_and_credit": "Bala uses this property for A363411. Moll's Note 5.4 names the analogous property for his Gaussian-integer sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The biconditional includes 101. A nonprime lies outside the type 1 property and outside the displayed set.",
+      "clause": "prime-bound",
+      "conclusion": "The target characterizes the initial portion of the type 1 primes through 101.",
+      "definitions": "The ≤ relation on natural numbers includes its upper endpoint.",
+      "dependencies": "A363411 revision #18 %C, the paragraph beginning We conjecture that the set of type 1 primes begins.",
+      "hypotheses": "The original word begins and the displayed increasing list give the inclusive bound at its twelfth prime, 101.",
+      "nonvacuity": "The endpoint is a listed prime. The unlisted prime 5 is in range and divides a(2).",
+      "quantifiers": "The equivalence holds for each natural number p with p ≤ 101.",
+      "scope_and_credit": "Bala stated an initial list with an ellipsis after 101. His other prime-type and valuation comments have separate conclusions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The prime 3 is included and treated by reduction modulo 3 in the upstream proof. The prime 101 is included.",
+      "clause": "exact-list",
+      "conclusion": "Every listed prime divides no term, and every other prime at most 101 divides some term.",
+      "definitions": "The right-hand side is membership in a finite set containing the twelve listed natural numbers.",
+      "dependencies": "A363411 revision #18 %C and TrureTuring's BalaA363411TypeOne.claim and result at 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+      "hypotheses": "The list is read in the usual increasing order of primes.",
+      "nonvacuity": "For the listed primes other than 3, the pinned proof uses a nonzero scalar shift and nonzero residue blocks to cover all indices. For unlisted primes it certifies a zero residue at a finite index.",
+      "quantifiers": "For every p in range, both directions of the equivalence use the same integer sequence and prime.",
+      "scope_and_credit": "Peter Bala posed the prefix conjecture. The pinned TrureTuring result supplies the formal proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7627594351f09b4ac39be2cad2df2f84e85644680e6d60825928837271abe0a5",
+  "repository": "lean4human/L4H-20261208-090605-2427-bala3634-type-one",
+  "reviewer_operation": "site-review-vcn0Uo2CCAuSu4cC3QyeqCr3drrN2jjwqWMBaOnBdDA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The OEIS name and offset fix the product, the real coordinate and the natural term indices. The next two relevant comments fix type 1 and give the entire initial list through 101. The published bilingual statement and the frozen English manuscript agree on the product, divisibility, prime bound, and all twelve primes. The official Lean target matches the published target bytes. The history independently confirms Bala's authorship of the conjecture. Moll's formula (1.15) and Note 5.4 concern the related Gaussian-integer product. Lean independently compiled the exact frozen target and the proof using the fixed upstream sources, and accepted definitional equality of the two propositions.",
+  "source_digest": "d2f0311710da2c65ccf3dedb157102d505ecac39108779faa755bcdbe9397bdb",
+  "target_id": "proposition"
+}

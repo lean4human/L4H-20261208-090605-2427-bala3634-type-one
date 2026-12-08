@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "P_n=\\prod_{k=0}^{n}(1+k\\sqrt{-3})=a(n)+b(n)\\sqrt{-3}\\in\\mathbb Z[\\sqrt{-3}].",
+      "id": "real-product-coordinate",
+      "lean_fragment": "  (∏ k ∈ Finset.range (n + 1), (⟨1, k⟩ : ℤ√(-3))).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A prime is of type 1 if it divides no term of this sequence.",
+      "id": "type-one",
+      "lean_fragment": "p.Prime ∧ ∀ n : ℕ, ¬ (p : ℤ) ∣ balaA363411Real n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for each $p\\in\\mathbb N$ with $p\\le101$",
+      "id": "prime-bound",
+      "lean_fragment": "  ∀ p : ℕ, p ≤ 101 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\bigl(p\\text{ is prime}\\ \\land\\ \\forall n\\in\\mathbb N,\\;p\\nmid a(n)\\bigr)\\quad\\Longleftrightarrow\\quad p\\in\\{3,11,17,23,29,41,47,53,59,83,89,101\\}.",
+      "id": "exact-list",
+      "lean_fragment": "      p ∈ ({3, 11, 17, 23, 29, 41, 47, 53, 59, 83, 89, 101} : Finset ℕ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5118b049ebbf0b43445562767cf667d4c4b67e2b",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition specifies the complete initial type 1 list through 101 by integer divisibility and quantifies over every term index.",
+      "credit": "Peter Bala added the conjecture on June 1, 2023 in revision #2 of A363411. Revision #18 dated March 27, 2025 preserves it. Victor H. Moll's 2012 paper provides the terminology for the Gaussian-integer analogue. The fixed TrureTuring declaration BalaA363411TypeOne.result proves Bala's finite prime-prefix assertion.",
+      "motivation": "Bala asked which small primes avoid every real coordinate of the quadratic-integer product defining A363411, using Moll's prime types for the analogous Gaussian-integer sequence.",
+      "statement": "For each nonnegative integer $n$, define the integer coordinates $a(n)$ and $b(n)$ by\n\n$$\nP_n=\\prod_{k=0}^{n}(1+k\\sqrt{-3})=a(n)+b(n)\\sqrt{-3}\\in\\mathbb Z[\\sqrt{-3}].\n$$\n\nThe real coordinate $a(n)$ is OEIS A363411. A prime is of type 1 if it divides no term of this sequence. Peter Bala conjectured that the first twelve type 1 primes are the displayed list. Equivalently, for each $p\\in\\mathbb N$ with $p\\le101$,\n\n$$\n\\bigl(p\\text{ is prime}\\ \\land\\ \\forall n\\in\\mathbb N,\\;p\\nmid a(n)\\bigr)\\quad\\Longleftrightarrow\\quad p\\in\\{3,11,17,23,29,41,47,53,59,83,89,101\\}.\n$$",
+      "title": "Peter Bala’s conjecture on the initial type 1 primes through 101 (OEIS A363411)"
+    },
+    "zh": {
+      "contribution": "冻结命题以整数整除刻画截至 101 的全部第 1 类素数，对数列指标取全体自然数。",
+      "credit": "Peter Bala 于 2023 年 6 月 1 日在 A363411 第 2 版加入猜想，2025 年 3 月 27 日的第 18 版保留原文。Victor H. Moll 的 2012 年论文给出高斯整数类比的术语。固定版本的 TrureTuring 声明 BalaA363411TypeOne.result 证明该素数前缀。",
+      "motivation": "Bala 借用 Moll 对高斯整数数列的素数分类，提出 OEIS A363411 的实坐标数列中哪些较小素数永不整除任何一项。",
+      "statement": "对每个非负整数 $n$，由下式定义整数坐标 $a(n)$ 和 $b(n)$。\n\n$$\nP_n=\\prod_{k=0}^{n}(1+k\\sqrt{-3})=a(n)+b(n)\\sqrt{-3}\\in\\mathbb Z[\\sqrt{-3}].\n$$\n\n实坐标 $a(n)$ 是 OEIS A363411。若素数 $p$ 不整除该数列的任何一项，就称 $p$ 为第 1 类素数。Peter Bala 猜想最小的十二个第 1 类素数恰为下列各数。等价地，对每个满足 $p\\le101$ 的 $p\\in\\mathbb N$，有\n\n$$\n\\bigl(p\\text{ 是素数}\\ \\land\\ \\forall n\\in\\mathbb N,\\;p\\nmid a(n)\\bigr)\\quad\\Longleftrightarrow\\quad p\\in\\{3,11,17,23,29,41,47,53,59,83,89,101\\}.\n$$",
+      "title": "Peter Bala 关于 OEIS A363411 中不超过 101 的第 1 类素数的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-090605-2427-bala3634-type-one",
+  "review_scope": {
+    "boundary_cases": "n=0 gives a(0)=1. The prime bound includes 101. The prime 2 is unlisted and a(3)=−32.",
+    "correspondence": {
+      "conclusion": "The type 1 property through 101 is equivalent to membership in {3, 11, 17, 23, 29, 41, 47, 53, 59, 83, 89, 101}.",
+      "correspondence": "Finset.range (n+1) gives the inclusive product limits, the pair constructor gives each factor and .re extracts the specified coordinate. Lean uses a biconditional to capture the exact prefix.",
+      "definitions": "The product has factors 1+k√−3 for 0 ≤ k ≤ n and a(n) is its integer real coordinate. A type 1 prime divides none of these a(n).",
+      "hypotheses": "The quantified prime candidate p is a natural number at most 101. All n ≥ 0 are used when checking integer divisibility.",
+      "reviewer": "site-review-vcn0Uo2CCAuSu4cC3QyeqCr3drrN2jjwqWMBaOnBdDA",
+      "scope": "The source's initial type 1 list for A363411. The other A363411 valuation and prime-type assertions and the A363412 imaginary-coordinate assertions occur in separate source clauses.",
+      "source_statement": "OEIS A363411 revision #18, March 27, 2025, %N, %O and the two %C paragraphs defining type 1 and listing its initial primes. The revision #2 history records Peter Bala's addition on June 1, 2023."
+    },
+    "dependencies": "The OEIS A363411 internal record and revision history, Mathlib's quadratic integer and prime definitions, and the pinned TrureTuring theorem for the complete answer.",
+    "domains": "p, n and k are natural numbers. The real product coordinate and its divisibility relation are over the integers.",
+    "nonvacuity": "The prime 3 is listed and the real coordinate is 1 modulo 3 for all n. The prime 5 is unlisted with a(2)=−5.",
+    "preparer": "site-publication-5118b049ebbf0b43445562767cf667d4c4b67e2b",
+    "reviewer": "site-review-vcn0Uo2CCAuSu4cC3QyeqCr3drrN2jjwqWMBaOnBdDA",
+    "source_sha256": "d2f0311710da2c65ccf3dedb157102d505ecac39108779faa755bcdbe9397bdb",
+    "target_digest": "d93872e52d769871571aa9aed9f2aaaec29aabaf673c537fc5ae3eed95f725d5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Bala"
+    ],
+    "locator": "OEIS A363411. Revision #18, the %C paragraphs beginning “Type 1” and “We conjecture that the set of type 1 primes begins”. See %N for the product and %O 0,3 for the offset.",
+    "path": "README.md",
+    "prior_credit": "Peter Bala posed the conjecture in the June 1, 2023 OEIS revision. Victor H. Moll’s paper is the precedent for the terminology in the Gaussian integer setting. TrureTuring proves the exact finite-prefix assertion in D5.S3.Arith.Congruence.BalaA363411TypeOne.result at 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+    "revision": "5118b049ebbf0b43445562767cf667d4c4b67e2b",
+    "sha256": "d2f0311710da2c65ccf3dedb157102d505ecac39108779faa755bcdbe9397bdb"
+  },
+  "source_digest": "d2f0311710da2c65ccf3dedb157102d505ecac39108779faa755bcdbe9397bdb",
+  "sources": {
+    "README.md": {
+      "sha256": "d2f0311710da2c65ccf3dedb157102d505ecac39108779faa755bcdbe9397bdb"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.NumberTheory.Zsqrtd.Basic\nimport Mathlib.Data.Nat.Prime.Defs\n\n/-- The real coordinate of the product in OEIS A363411. -/\ndef balaA363411Real (n : ℕ) : ℤ :=\n  (∏ k ∈ Finset.range (n + 1), (⟨1, k⟩ : ℤ√(-3))).re\n\ndef wishpool_target_prop : Prop :=\n  ∀ p : ℕ, p ≤ 101 →\n    ((p.Prime ∧ ∀ n : ℕ, ¬ (p : ℤ) ∣ balaA363411Real n) ↔\n      p ∈ ({3, 11, 17, 23, 29, 41, 47, 53, 59, 83, 89, 101} : Finset ℕ))\n",
+    "state": "preparing",
+    "target_digest": "d93872e52d769871571aa9aed9f2aaaec29aabaf673c537fc5ae3eed95f725d5"
+  },
+  "target_id": "proposition"
+}
