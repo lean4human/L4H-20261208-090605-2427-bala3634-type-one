@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-090605-2427-bala3634-type-one",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each nonnegative integer $n$, define the integer coordinates $a(n)$ and $b(n)$ by\n\n$$\nP_n=\\prod_{k=0}^{n}(1+k\\sqrt{-3})=a(n)+b(n)\\sqrt{-3}\\in\\mathbb Z[\\sqrt{-3}].\n$$\n\nThe real coordinate $a(n)$ is OEIS A363411. A prime is of type 1 if it divides no term of this sequence. Peter Bala conjectured that the first twelve type 1 primes are the displayed list. Equivalently, for each $p\\in\\mathbb N$ with $p\\le101$,\n\n$$\n\\bigl(p\\text{ is prime}\\ \\land\\ \\forall n\\in\\mathbb N,\\;p\\nmid a(n)\\bigr)\\quad\\Longleftrightarrow\\quad p\\in\\{3,11,17,23,29,41,47,53,59,83,89,101\\}.\n$$",
+          "title": "Peter Bala’s conjecture on the initial type 1 primes through 101 (OEIS A363411)",
+          "value": "The prefix gives twelve primes that avoid every real product coordinate. Each other prime through 101 divides at least one term."
+        },
+        "zh": {
+          "statement": "对每个非负整数 $n$，由下式定义整数坐标 $a(n)$ 和 $b(n)$。\n\n$$\nP_n=\\prod_{k=0}^{n}(1+k\\sqrt{-3})=a(n)+b(n)\\sqrt{-3}\\in\\mathbb Z[\\sqrt{-3}].\n$$\n\n实坐标 $a(n)$ 是 OEIS A363411。若素数 $p$ 不整除该数列的任何一项，就称 $p$ 为第 1 类素数。Peter Bala 猜想最小的十二个第 1 类素数恰为下列各数。等价地，对每个满足 $p\\le101$ 的 $p\\in\\mathbb N$，有\n\n$$\n\\bigl(p\\text{ 是素数}\\ \\land\\ \\forall n\\in\\mathbb N,\\;p\\nmid a(n)\\bigr)\\quad\\Longleftrightarrow\\quad p\\in\\{3,11,17,23,29,41,47,53,59,83,89,101\\}.\n$$",
+          "title": "Peter Bala 关于 OEIS A363411 中不超过 101 的第 1 类素数的猜想",
+          "value": "该前缀给出十二个永不整除乘积实坐标的素数。所有其他不超过 101 的素数都至少整除数列一项。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Peter Bala"
+        ],
+        "locator": "OEIS A363411. Revision #18, the %C paragraphs beginning “Type 1” and “We conjecture that the set of type 1 primes begins”. See %N for the product and %O 0,3 for the offset.",
+        "path": "README.md",
+        "prior_credit": "Peter Bala posed the conjecture in the June 1, 2023 OEIS revision. Victor H. Moll’s paper is the precedent for the terminology in the Gaussian integer setting. TrureTuring proves the exact finite-prefix assertion in D5.S3.Arith.Congruence.BalaA363411TypeOne.result at 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+        "revision": "5118b049ebbf0b43445562767cf667d4c4b67e2b",
+        "sha256": "d2f0311710da2c65ccf3dedb157102d505ecac39108779faa755bcdbe9397bdb"
+      },
+      "state": "preparing",
+      "target_digest": "d93872e52d769871571aa9aed9f2aaaec29aabaf673c537fc5ae3eed95f725d5"
+    }
+  }
 }
